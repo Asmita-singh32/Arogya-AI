@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Satoshi", system-ui, sans-serif;
+  
+  --color-neo-yellow: #fde047;
+  --color-neo-green: #34d399;
+  --color-neo-pink: #fbcfe8;
+  --color-neo-purple: #c4b5fd;
+  --color-neo-red: #ef4444;
+  --color-neo-blue: #93c5fd;
+  --color-neo-bg: #fffbf0;
+}
+
+@layer base {
+  body {
+    @apply bg-black font-sans text-black selection:bg-neo-yellow;
+  }
+}
+
+@layer utilities {
+  .brutal-border {
+    @apply border-[3px] border-black;
+  }
+  .brutal-shadow {
+    box-shadow: 4px 4px 0px 0px rgba(0,0,0,1);
+  }
+  .brutal-shadow-lg {
+    box-shadow: 8px 8px 0px 0px rgba(0,0,0,1);
+  }
+  
+  /* Smooth transform transition for hover effects */
+  .brutal-hover {
+    @apply transition-all duration-200 ease-out;
+  }
+  .brutal-hover:hover {
+    transform: translate(-4px, -4px);
+    box-shadow: 8px 8px 0px 0px rgba(0,0,0,1);
+  }
+  .brutal-hover-active:active {
+    transform: translate(0px, 0px);
+    box-shadow: 0px 0px 0px 0px rgba(0,0,0,1);
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 4px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+}
